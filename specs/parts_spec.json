@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "project": "fr3-conveyor-sorter",
+  "description": "Brand-neutral automotive ECU/sensor housing sorting specification for Franka FR3 conveyor belt simulation in MuJoCo.",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "angle": "rad"
+  },
+  "gripper": {
+    "model": "franka_hand_parallel",
+    "max_opening_m": 0.080,
+    "min_side_clearance_m": 0.008,
+    "preferred_grasp_axis": "y"
+  },
+  "conveyor": {
+    "belt_center_m": [0.54, 0.0, 0.42],
+    "belt_length_m": 1.60,
+    "belt_width_m": 0.24,
+    "belt_speed_mps": 0.08,
+    "travel_direction": [0.0, 1.0, 0.0],
+    "inspection_y_m": -0.34,
+    "pick_window_y_m": [-0.22, 0.24],
+    "spawn_y_m": -0.66,
+    "surface_friction": [1.0, 0.03, 0.005]
+  },
+  "bins": {
+    "PASS_A": {
+      "label": "Bin A - Standard ECU Pass",
+      "center_m": [0.22, 0.44, 0.36],
+      "inner_size_m": [0.20, 0.20, 0.09],
+      "drop_height_m": 0.08,
+      "color_rgba": [0.16, 0.62, 0.32, 1.0]
+    },
+    "PASS_B": {
+      "label": "Bin B - Extended HV Variant",
+      "center_m": [-0.08, 0.44, 0.36],
+      "inner_size_m": [0.20, 0.20, 0.09],
+      "drop_height_m": 0.08,
+      "color_rgba": [0.18, 0.46, 0.78, 1.0]
+    },
+    "REJECT": {
+      "label": "Bin C - Out-of-Spec Reject",
+      "center_m": [0.18, -0.44, 0.36],
+      "inner_size_m": [0.20, 0.20, 0.09],
+      "drop_height_m": 0.08,
+      "color_rgba": [0.78, 0.22, 0.20, 1.0]
+    }
+  },
+  "sorting_rules": {
+    "dimension_tolerance_m": 0.0015,
+    "mass_tolerance_kg": 0.020,
+    "require_all_corner_tabs": true,
+    "max_allowed_yaw_error_rad": 0.7854
+  },
+  "part_family": "AUTO-ECU-H1",
+  "variants": {
+    "ECU-STD": {
+      "display_name": "Standard ECU Housing",
+      "target_bin": "PASS_A",
+      "nominal_size_m": [0.080, 0.056, 0.032],
+      "nominal_mass_kg": 0.220,
+      "corner_tabs": 4,
+      "grasp_width_m": 0.056,
+      "grasp_z_offset_m": 0.018,
+      "housing_rgba": [0.72, 0.75, 0.79, 1.0],
+      "connector_rgba": [0.14, 0.15, 0.17, 1.0],
+      "stripe_rgba": [0.16, 0.68, 0.34, 1.0],
+      "friction": [0.95, 0.03, 0.005]
+    },
+    "ECU-HV": {
+      "display_name": "Extended High-Voltage ECU Housing",
+      "target_bin": "PASS_B",
+      "nominal_size_m": [0.080, 0.056, 0.044],
+      "nominal_mass_kg": 0.310,
+      "corner_tabs": 4,
+      "grasp_width_m": 0.056,
+      "grasp_z_offset_m": 0.024,
+      "housing_rgba": [0.24, 0.28, 0.35, 1.0],
+      "connector_rgba": [0.88, 0.42, 0.08, 1.0],
+      "stripe_rgba": [0.22, 0.56, 0.90, 1.0],
+      "friction": [0.95, 0.03, 0.005]
+    },
+    "ECU-DEF-OVERSIZE": {
+      "display_name": "Defective ECU (Oversize Housing)",
+      "target_bin": "REJECT",
+      "nominal_size_m": [0.086, 0.062, 0.032],
+      "nominal_mass_kg": 0.245,
+      "corner_tabs": 4,
+      "grasp_width_m": 0.062,
+      "grasp_z_offset_m": 0.018,
+      "housing_rgba": [0.68, 0.58, 0.56, 1.0],
+      "connector_rgba": [0.14, 0.15, 0.17, 1.0],
+      "stripe_rgba": [0.86, 0.22, 0.20, 1.0],
+      "friction": [0.95, 0.03, 0.005]
+    },
+    "ECU-DEF-MISSING-TAB": {
+      "display_name": "Defective ECU (Missing Mounting Tab)",
+      "target_bin": "REJECT",
+      "nominal_size_m": [0.080, 0.056, 0.032],
+      "nominal_mass_kg": 0.212,
+      "corner_tabs": 3,
+      "grasp_width_m": 0.056,
+      "grasp_z_offset_m": 0.018,
+      "housing_rgba": [0.66, 0.62, 0.56, 1.0],
+      "connector_rgba": [0.14, 0.15, 0.17, 1.0],
+      "stripe_rgba": [0.88, 0.54, 0.14, 1.0],
+      "friction": [0.95, 0.03, 0.005]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "total_parts": 4,
+  "sorted_correct": 4,
+  "missed": 0,
+  "sim_duration_s": 27.32,
+  "mean_ik_pos_err_mm": 0.563,
+  "max_ik_pos_err_mm": 1.794,
+  "parts": {
+    "PART-001": {
+      "variant_true": "ECU-STD",
+      "expected_bin": "PASS_A",
+      "classified_bin": "PASS_A",
+      "passed_spec": true,
+      "reasons": [
+        "within_tolerance"
+      ],
+      "inspected_t": 4.06,
+      "pick_start_t": 5.584,
+      "release_t": 9.082,
+      "cycle_s": 3.498,
+      "final_pos_m": [
+        0.1842,
+        0.4626,
+        0.315
+      ],
+      "in_expected_bin": true
+    },
+    "PART-002": {
+      "variant_true": "ECU-HV",
+      "expected_bin": "PASS_B",
+      "classified_bin": "PASS_B",
+      "passed_spec": true,
+      "reasons": [
+        "within_tolerance"
+      ],
+      "inspected_t": 9.068,
+      "pick_start_t": 10.59,
+      "release_t": 14.29,
+      "cycle_s": 3.7,
+      "final_pos_m": [
+        -0.1039,
+        0.4287,
+        0.315
+      ],
+      "in_expected_bin": true
+    },
+    "PART-003": {
+      "variant_true": "ECU-DEF-OVERSIZE",
+      "expected_bin": "REJECT",
+      "classified_bin": "REJECT",
+      "passed_spec": false,
+      "reasons": [
+        "L_err=6.00mm>1.50mm",
+        "W_err=6.00mm>1.50mm",
+        "mass_err=25.0g>20.0g"
+      ],
+      "inspected_t": 14.088,
+      "pick_start_t": 15.61,
+      "release_t": 18.792,
+      "cycle_s": 3.182,
+      "final_pos_m": [
+        0.1817,
+        -0.4581,
+        0.315
+      ],
+      "in_expected_bin": true
+    },
+    "PART-004": {
+      "variant_true": "ECU-DEF-MISSING-TAB",
+      "expected_bin": "REJECT",
+      "classified_bin": "REJECT",
+      "passed_spec": false,
+      "reasons": [
+        "tabs=3!=4"
+      ],
+      "inspected_t": 19.104,
+      "pick_start_t": 20.626,
+      "release_t": 24.61,
+      "cycle_s": 3.984,
+      "final_pos_m": [
+        0.1426,
+        -0.4218,
+        0.3474
+      ],
+      "in_expected_bin": true
+    }
+  }
+}
